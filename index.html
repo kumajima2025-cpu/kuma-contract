@@ -705,6 +705,15 @@
         電話：(02)2272-8119<br>
         地址：新北市板橋區府中路126號之1
       </div>
+
+      <div class="label">社群影像使用授權</div>
+      <div class="subText" style="margin-bottom:8px;">
+        是否同意本店於提供美容服務期間拍攝您的寵物，並將其照片或影像使用於本店官方社群平台（如 Instagram、Facebook 等）之作品展示與宣傳？
+      </div>
+      <div class="choiceRow" id="socialMediaConsentRow">
+        <label class="choice"><input type="radio" name="socialMediaConsent" value="是" required> 是，我同意</label>
+        <label class="choice"><input type="radio" name="socialMediaConsent" value="否" required> 否，我不同意</label>
+      </div>
     </div>
 
     <div class="card">
@@ -1104,6 +1113,14 @@ refreshChip();
     const foodAllergy = getRadio("foodAllergy") || "無";
     const treatAllowed = getRadio("treatAllowed") || "可以";
     const petSex = getRadio("petSex") || "男生";
+    const socialMediaConsent = getRadio("socialMediaConsent");
+
+    if(!socialMediaConsent){
+      setError("請選擇是否同意寵物照片或影像使用於本店官方社群平台");
+      document.getElementById("socialMediaConsentRow")?.scrollIntoView({ behavior:"smooth", block:"center" });
+      resetSubmit();
+      return;
+    }
 
     const medicalHistory = getMedicalHistory();
     const medicalNoteText = (medicalNote?.value || "").trim();
@@ -1148,7 +1165,8 @@ refreshChip();
       vetMode,
       vetName: (vetMode === "甲方指定") ? requireValue(vetName, "動物醫院名稱") : STORE_VET.name,
       vetPhone: (vetMode === "甲方指定") ? requireValue(vetPhone, "動物醫院電話") : STORE_VET.phone,
-      vetAddress: (vetMode === "甲方指定") ? requireValue(vetAddress, "動物醫院地址") : STORE_VET.address
+      vetAddress: (vetMode === "甲方指定") ? requireValue(vetAddress, "動物醫院地址") : STORE_VET.address,
+      socialMediaConsent
     };
 
     if(Object.values(data).some(v => v === null)){
@@ -1248,6 +1266,7 @@ Email：${data.ownerEmail}
 ${otherInjuryTextLine}
 病史其他應注意：${noteText}
 緊急就醫：${vetText}
+社群影像使用授權：${data.socialMediaConsent}
 審閱/簽署日期：${data.signDate}
 
 ${completeNote}`;
